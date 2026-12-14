@@ -1,0 +1,100 @@
+# PurchaseFlow .gitignore
+# Stack: Python/FastAPI backend · Next.js frontend · Postgres/Redis/Kafka ·
+# Prometheus/Grafana/k6 · Docker/Podman Compose · Kubernetes (k3d, Phase 22)
+
+# --- Secrets & environment (only .env.example is ever committed) ---
+.env
+.env.*
+!.env.example
+*.local.env
+secrets/
+*.pem
+*.key
+credentials*.json
+
+# --- Python (backend) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+.tox/
+.ipynb_checkpoints/
+
+# --- Node / Next.js (frontend) ---
+node_modules/
+.next/
+out/
+dist/
+.npm/
+.pnpm-store/
+yarn-debug.log*
+yarn-error.log*
+.turbo/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Logs & runtime scratch ---
+*.log
+logs/
+*.pid
+tmp/
+temp/
+
+# --- Container / compose local state ---
+# (named volumes live outside the repo; bind-mounted data must not be committed)
+data/
+postgres-data/
+redis-data/
+kafka-data/
+prometheus-data/
+grafana-data/
+infrastructure/**/data/
+*.tar
+*.tar.gz
+
+# --- Kubernetes / k3d local state (Phase 22) ---
+kubeconfig
+*kubeconfig*
+.kube/
+k3d-clusters/
+
+# --- Benchmarks: raw scratch only (measured results JSON stays committed) ---
+benchmarks/tmp/
+benchmarks/*.tmp
+k6/results/*.tmp
+
+# --- Editors / IDEs ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Local databases / dumps ---
+*.sqlite3
+*.db
+*.dump
+dump.sql
+backups/
+
+# --- Misc tooling ---
+.cache/
+.local/
+*.bak
