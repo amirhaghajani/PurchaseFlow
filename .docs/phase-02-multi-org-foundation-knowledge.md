@@ -77,7 +77,7 @@ Three consequences you must internalize:
 
 1. **`organization_id` is on every tenant table** — units, categories, warehouses, items, stock, assignments, workflow_assignments, requests (Phase 5). Global tables (`persons`, library `workflows(scope=global)`) are the deliberate exceptions.
 2. **Every query runs inside an active organization.** The active org comes from server-side context (§6), never from a client-claimed id. A lookup by id that belongs to another org returns **404, not 403**: 403 would confirm "this record exists in another tenant" — an information leak. 404 says "not found *for you*", which is the truthful answer from inside a tenant scope.
-3. **Client-sent org ids are hints at most.** The frontend switcher (§6) is convenience, not security. The backend derives the org from the current person's assignments (and, from Phase 15, the authenticated account), re-checks membership on every request, and re-derives an entity's real org from its database row. The Phase 3 active-tab context follows the same rule: hint, re-derive, re-check.
+3. **Client-sent org ids are hints at most.** The frontend switcher (§6) is convenience, not security. The backend derives the org from the current person's assignments (and, from Phase 15, the authenticated account), re-checks membership on every request, and re-derives an entity's real org from its database row. The Phase 3 conversation context (`conversation_id` + that thread's history) follows the same rule: hint, re-derive, re-check — tabs themselves are UI-only and never reach the backend.
 
 ### 2.1 Making scoping hard to forget (repository pattern)
 
@@ -128,7 +128,7 @@ Phase 2 has no real login (Phase 15 adds accounts/JWT). The switcher is a **dev-
 1. Frontend holds `current_person_id` + `active_organization_id` state (the Phase 1 header placeholders become real).
 2. The list of selectable organizations = **distinct organizations among that person's assignments** — a person with no Org2 assignment never sees Org2 as an option (UI test step 3). A `platform_admin` person (flag arrives on Account in Phase 15; Phase 2 seeds the person) may select any org.
 3. Every backend call carries this context; the backend **re-derives** validity server-side (person exists, assignment exists in that org) per §2 rule 3. The switcher is convenience, never the security boundary.
-4. Switching org re-scopes org-view tabs (chart, lists) to the new org; entity tabs keep their pinned entity/org (Phase 1 knowledge, tab rules). In Phase 2 the chart is the main org-view.
+4. Switching org changes the context for *new* commands/refreshes; existing conversations keep their transcripts and already-rendered answers untouched (tabs are UI-only — Phase 1 knowledge tab rules). In Phase 2 the chart is the main org-view.
 
 Design pressure this creates, deliberately: everything downstream (queries, chart, later commands) consumes a `CurrentContext` object (§2.1) instead of reading "whoami" from five different places.
 

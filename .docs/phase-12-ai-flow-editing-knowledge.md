@@ -102,7 +102,7 @@ Diff semantics worth internalizing:
 
 Putting §§1–5 together, one AI flow-edit request travels:
 
-1. **Command** in chat (typed, visible in transcript like every action — Phase-1 knowledge shell rules), carrying active-tab context (the flow being viewed).
+1. **Command** in chat (typed, visible in transcript like every action — Phase-1 knowledge shell rules), explicitly naming the target flow (or established earlier *in this conversation*; tabs are UI-only and never sent).
 2. **RBAC pre-check** (§3): member → refusal, pre-parse.
 3. **Parse** (§1): NL → ops list (`insert_node`, `set_condition`, …).
 4. **Apply to draft copy** (§2): proposed draft graph.

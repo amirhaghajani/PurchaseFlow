@@ -21,7 +21,7 @@ The chat shell must not call a real LLM in this phase. It calls a **provider por
 
 ### 1.2 The fixed two-column shell
 
-Right column = chat (transcript + input, always visible). Left column = **multi-tab** answer workspace: a tab strip plus one panel per opened tab, exactly one tab **active** (the chat header shows the active tab's name/context). Top nav items (Organization Chart, Requests, Inbox, Flow, Benchmarks) are **command launchers only**: clicking one posts that section's typed command into the right chat, which opens/focuses that view's tab and activates it — there is **one shared chat transcript for all tabs, never a per-tab chat**. Clicking/closing a tab header is local workspace state (no command emitted); opening a tab, and switching/closing tabs by command, go through chat (full active-tab targeting lands in Phase 3 — this phase the tab strip, active-tab state, and the frontend sending active-tab context with each chat message are built, with the fake echo ignoring it). This rule is global for every later phase.
+Right column = chat (transcript + input, always visible). Left column = **tabbed** answer workspace where **each tab is one conversation**: a tab strip plus one panel per conversation tab, exactly one tab visible at a time (switching tabs is pure UI state — the backend never sees tabs, only `conversation_id`). Clicking **New tab** starts a fresh conversation (own transcript + answers); using an existing tab continues its conversation. Top nav items (Organization Chart, Requests, Inbox, Flow, Benchmarks) are **command launchers only**: clicking one posts that section's typed command into the *current* conversation's chat. Opening/switching/closing tabs emits no command and makes no backend call. (Opening the same conversation in two tabs and a history list are deferred; implicit-reference resolution from conversation history lands in Phase 3 — this phase builds the tab strip, per-tab conversation state, and sends `conversation_id` with each chat message, with the fake echo ignoring it.) This rule is global for every later phase.
 
 ---
 
@@ -42,7 +42,7 @@ Split point (keep each part ≤ one focused session): **(a)** compose + health f
 1. **Compose stack:** `postgres`, `redis`, `backend`, `frontend` services; backend exposes `/health`; frontend shows a health indicator. The same file must run under both runtimes — keep it to the portable subset (services, ports ≥1024, volumes, environment, healthcheck) and avoid Docker-only extras.
 2. **Backend skeleton:** Python + FastAPI app with clean-architecture layering (`domain/ → application/ → infrastructure/ → interfaces/`) ready for modules, even if most modules are empty this phase.
 3. **Chat echo path:** frontend posts to `/api/chat/echo`; backend routes through the provider port to `FakeLLMProvider`, which returns a structured echo reply.
-4. **Two-column shell:** right chat (transcript + input), left **tabbed** workspace (tab strip, empty-state placeholder tab, active-tab state shown in the chat header; every chat request carries the active tab's context `{tab_id, kind, organization_id, entity…}` for Phase 3 to consume), header placeholders for “Act as person” and active organization (wired in Phases 2–3).
+4. **Two-column shell:** right chat (transcript + input), left **tabbed** workspace (**each tab = one conversation**: tab strip, empty-state placeholder tab, per-tab transcript/answer state; every chat request carries that tab's `conversation_id` for Phase 3 to consume — tab identity itself never leaves the frontend), header placeholders for “Act as person” and active organization (wired in Phases 2–3).
 5. **Nav launchers:** each top-nav item posts its typed command into the chat (fake echo this phase) — no page navigation, no direct domain calls.
 6. **Failure state:** with the backend stopped, the UI shows an error state — never a white screen.
 
@@ -78,8 +78,8 @@ Two further Linux notes: (1) containers reach the host at `host.containers.inter
 ## 4. UI test (exact script)
 
 1. Cold start: `docker compose up --build` **or** `podman compose up --build` → health indicator green.
-2. Type any text in the right chat → structured echo reply appears in the transcript.
-3. Click a nav item (e.g. Organization Chart) → its typed command appears in the chat; fake answer renders on the left in a new/focused tab that becomes active. Click a second nav item → second tab opens, first tab untouched; click the first tab's header → it reactivates and the chat header's active-tab label follows (no new chat message for a header click).
+2. Type any text in the right chat → structured echo reply appears in *this* conversation's transcript.
+3. Click a nav item (e.g. Organization Chart) → its typed command appears in the current conversation's chat; fake answer renders on the left of that same tab. Click **New tab** → fresh conversation (empty transcript). Type in the new tab, then click the first tab's header → its transcript and answer are exactly as left (switching tabs made no backend call and sent no command).
 4. Stop the backend → UI shows an error state, not a blank page.
 
 ---
@@ -89,7 +89,7 @@ Two further Linux notes: (1) containers reach the host at `host.containers.inter
 - [ ] Clean-clone one-command startup works; only `.env.example` is committed (no real `.env`).
 - [ ] `/health` is green from a cold `docker compose up --build` **or** `podman compose up --build` / `podman-compose up --build`.
 - [ ] Chat echo returns a structured reply through the provider port (no real LLM call anywhere).
-- [ ] Left workspace is tabbed: nav clicks open/focus tabs, exactly one tab is active, chat requests carry its context, one shared transcript (no per-tab chats, no command emitted by tab-header clicks).
+- [ ] Left workspace is tabbed by conversation: each tab keeps its own transcript/answers, exactly one tab visible, chat requests carry `conversation_id` only (no tab state sent to the backend, no command emitted by tab open/switch/close).
 - [ ] Backend-down state is an error message, not a white screen.
 - [ ] Close the phase: tick Phase 1 in `README.md` roadmap only after the UI test passes, add a learning-log paragraph, commit naming Phase 1.
 

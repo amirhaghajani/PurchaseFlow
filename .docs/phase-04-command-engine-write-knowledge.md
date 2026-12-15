@@ -69,13 +69,13 @@ This adopted default (plan §6 Q1) is a privacy rule: an `org_admin` in Org1 mus
 
 An **audit entry** is the stored record of a mutation: `{actor, intent, slots, source}` (plan §4 Phase 4) — who (`actor` person), which command (`intent`), with what resolved values (`slots`), via which path (`source=rule` in this phase; `button`/`llm` later). It is written as part of the same commit as the write itself (§7), never as best-effort logging after the fact.
 
-Audit complements two other records: the chat transcript (what the user *saw and typed*) and `CommandRouted` telemetry (P03 knowledge §9: routing source, latency, target tab). Together they answer "who changed what, when, by which command?" — the foundation later phases build notifications on (Phase 16).
+Audit complements two other records: the chat transcript (what the user *saw and typed*) and `CommandRouted` telemetry (P03 knowledge §9: routing source, latency, `conversation_id`). Together they answer "who changed what, when, by which command?" — the foundation later phases build notifications on (Phase 16).
 
 ## 7. Confirm executes existing use-cases — no chat-only logic
 
 **Use-case** (P01 knowledge §2.2) = the application-layer operation that owns a business action ("create assignment", "set unit manager"). Confirm calls the *same* use-case the domain endpoints and tests call — the chat engine adds parse/resolve/permission/confirm around it, but contains no second copy of the business rule (P01 knowledge §1.1 DRY).
 
-Why: two copies of "link by email" diverge silently. One code path means person-linking (§5), tenancy scoping (P02 knowledge §2) and uniqueness constraints behave identically from chat, UI forms, and tests. Success returns a **structured response** (the created entity summary) and refreshes the target tab — e.g. the chart now shows Sara under both IT and Support after `assign_person` (guide §4 step 2).
+Why: two copies of "link by email" diverge silently. One code path means person-linking (§5), tenancy scoping (P02 knowledge §2) and uniqueness constraints behave identically from chat, UI forms, and tests. Success returns a **structured response** (the created entity summary) rendered in the same conversation — e.g. the chart now shows Sara under both IT and Support after `assign_person` (guide §4 step 2).
 
 ## 8. Cancel semantics, double-submit and idempotency
 
@@ -112,7 +112,7 @@ Each success row also asserts its audit entry (§6): actor, intent, resolved slo
 
 - The card renders **in the right chat transcript** (it is a chat answer), and stays visible after Confirm/Cancel as the record of what was reviewed.
 - Confirm/Cancel buttons on the card **emit typed commands** like everything else (plan §0/§5): `confirm <pending_id>` / `cancel <pending_id>` appear in the transcript — they are not silent API calls hiding behind the card.
-- The structured success answer replaces/updates the card area and refreshes the target tab (e.g. the chart) — one execution, visible end to end: command → card → confirm command → success chip → audit row.
+- The structured success answer replaces/updates the card area in the same conversation (e.g. the chart) — one execution, visible end to end: command → card → confirm command → success chip → audit row.
 - An expired or already-decided card answers with an explicit message ("already executed"/"cancelled"), completing the §8 double-submit guard in user-visible form.
 
 ### 10.2 The one-line version for reviewers

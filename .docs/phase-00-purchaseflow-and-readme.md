@@ -36,7 +36,7 @@ Each section of the README exists to pin one decision:
 | 2 | **Global Person + Assignments** — one human, many seats `(person, org, unit, roles, title)` | "One person in multiple places" — Sara is IT expert *and* Support warehouse manager | A single `department`/`role` field on the user record |
 | 3 | **Workflow library + assignment** — `(organization × category) → one active workflow_version`, pinned at submit | Same flow reusable across orgs; orgs diverge by version; in-flight requests never break when flows change | Mutating a published graph; auto-upgrading orgs on publish |
 | 4 | **Deterministic command engine first, LLM last** — BG/FA rule matching → entity resolution → RBAC → confirmation; LLM only proposes unmatched commands | Your requirement: reduce LLM cost, increase speed, keep behavior predictable | UI buttons silently calling APIs; LLM executing anything directly |
-| 5 | **Two-column UI, no page navigation, multi-tab workspace** — right = chat commands, left = tabbed answers (one active tab; chat text works on the active tab — explicit entity → active tab → active org); every link/button/form emits a visible typed command | Your requirement: all sections run through the text section; transcript = audit trail; several views stay open side by side | Conventional routed pages and invisible API calls from components; per-tab chat transcripts |
+| 5 | **Two-column UI, no page navigation, tabbed conversations** — right = chat commands, left = tabbed answers (each tab = one conversation, UI-only; backend sees `conversation_id`, implicit references resolve from that conversation's history); every link/button/form emits a visible typed command | Your requirement: all sections run through the text section; transcript = audit trail; several conversations stay open side by side | Conventional routed pages and invisible API calls from components; backend depending on which UI tab is active |
 | 6 | **AI flow-editing is proposal-only** — parse → validate/policy-check → diff preview → confirm → new published version | Changing approval rules is a governance operation, not a chat side-effect | Direct graph mutation from chat; unversioned flow changes |
 
 If you understand this table, you understand Phase 0. Everything else is typing.
@@ -141,7 +141,7 @@ Workflows get published as new versions over months-long request lifetimes. Pinn
 <details>
 <summary>3. A nav button is clicked. Trace exactly what happens.</summary>
 
-Button emits a typed command (e.g. `show_org_chart`) into the right-side chat (carrying the active tab's context) → `ChatRouter` rule-matches it (no LLM) → entities resolve explicit → active tab → active org → RBAC read check → answer component renders in its left tab (refresh in place or open/focus + activate). The transcript shows the command and its `rule · no LLM → tab: …` chip.
+Button emits a typed command (e.g. `show_org_chart`) into the right-side chat (tagged with that tab's `conversation_id`) → `ChatRouter` rule-matches it (no LLM) → entities resolve explicit → this conversation's history → active org → RBAC read check → answer component renders in that conversation's left workspace. The transcript shows the command and its `rule · no LLM` chip.
 </details>
 
 <details>

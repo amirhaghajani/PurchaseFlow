@@ -1,6 +1,6 @@
 # Phase 3 Knowledge — Deterministic Read Routing, EN/FA Normalization, Resolution & Telemetry
 
-> **Purpose:** the background knowledge Phase 3 assumes. The *build instructions and UI test* live in [`phase-03-command-engine-read.md`](phase-03-command-engine-read.md); this file teaches the concepts behind them — deterministic routing, text normalization (EN+FA), the intent registry, entity-resolution precedence, ambiguity clarification, the RBAC read gate, tab addressing, `CommandRouted` telemetry, and routing tests.
+> **Purpose:** the background knowledge Phase 3 assumes. The *build instructions and UI test* live in [`phase-03-command-engine-read.md`](phase-03-command-engine-read.md); this file teaches the concepts behind them — deterministic routing, text normalization (EN+FA), the intent registry, entity-resolution precedence, ambiguity clarification, the RBAC read gate, conversation context (`conversation_id`), `CommandRouted` telemetry, and routing tests.
 >
 > Prerequisites: previous phase knowledge in [`phase-02-multi-org-foundation-knowledge.md`](phase-02-multi-org-foundation-knowledge.md) (tenancy scoping, assignments, chart rendering), plus [`phase-01-runnable-skeleton-knowledge.md`](phase-01-runnable-skeleton-knowledge.md) §1–§3 (clean code, DDD layers, ports/adapters). Read in order.
 
@@ -12,13 +12,13 @@
 
 ```mermaid
 flowchart LR
-  A["Typed text or nav button<br/>+ active-tab context"] --> B["1. Normalize EN/FA"]
+  A["Typed text or nav button<br/>+ conversation_id"] --> B["1. Normalize EN/FA"]
   B --> C["2. Match intent registry<br/>capture slots"]
   C -->|no match| E["Suggestions + chips<br/>no LLM yet"]
-  C -->|matched| D["3. Resolve entities<br/>explicit → active tab → active org"]
+  C -->|matched| D["3. Resolve entities<br/>explicit → conversation history → active org"]
   D --> F["4. RBAC read gate"]
   F -->|denied| G["Refusal naming required role"]
-  F -->|allowed| H["5. Structured answer<br/>→ target tab"]
+  F -->|allowed| H["5. Structured answer<br/>→ same conversation"]
   H --> I["6. CommandRouted telemetry"]
 ```
 
@@ -46,23 +46,23 @@ An **intent** is a named command the system understands, e.g. `show_org_chart`. 
 
 A **slot** is a named hole in a pattern that captures part of the text — a unit name, an org name, a person name. Example: `who is in the {unit} unit?` with input "who is in the IT unit?" captures `unit = "IT"`.
 
-Phase 3 registers the read intents from plan §2: `show_org_chart`, `show_unit`, `who_manages`, `switch_org`, `show_warehouses`, plus the tab intents `switch_tab`, `close_tab`, `list_tabs`. Nav buttons are just pre-filled patterns: clicking **Organization Chart** posts the typed command `show org chart` into the right chat — identical to the user typing it.
+Phase 3 registers the read intents from plan §2: `show_org_chart`, `show_unit`, `who_manages`, `switch_org`, `show_warehouses`. (No tab intents exist: tabs are UI-only — §7.) Nav buttons are just pre-filled patterns: clicking **Organization Chart** posts the typed command `show org chart` into the current conversation's right chat — identical to the user typing it.
 
-## 4. Entity resolution — explicit → active-tab → active org
+## 4. Entity resolution — explicit → conversation history → active org
 
 Matching an intent is not enough: `{unit}` captured the *text* "IT", but the engine still needs the *database row* for IT — in which organization? **Entity resolution** is that lookup against backend data (never an LLM guess), with a fixed precedence (plan §2):
 
-1. **Explicit entity named in the text wins.** "show the Support unit" while the IT tab is active → Support opens; IT is untouched (guide §4 step 7). Text beats context.
-2. **Active-tab context supplies missing slots.** Every chat request carries `{tab_id, kind, organization_id, entity_type, entity_id}` from the frontend. "who manages this unit?" names nothing, so the active unit tab's unit is used. "it" / "this unit" are *implicit references* — they point at whatever tab is active.
-3. **Global active org/person context is the last fallback.** `show_org_chart` with no unit named resolves against the active organization (Sara acting in Org1 → Org1's chart).
+1. **Explicit entity named in the text wins.** "show the Support unit" in a conversation that has been discussing IT → Support is shown; the earlier IT discussion in the transcript is untouched (guide §4 step 7). Text beats context.
+2. **This conversation's history supplies missing slots.** Every chat request carries only its `conversation_id`; the backend consults *that thread's* earlier messages. "who manages this unit?" names nothing, so the unit established earlier in the same conversation is used. "it" / "this unit" are *implicit references* — they point at what this conversation already established. A different conversation (another tab) has its own history and resolves independently.
+3. **Global active org/person context is the last fallback** (and, from Phase 13, long-term-memory defaults sit between history and this fallback — plan §2). `show_org_chart` with no unit named resolves against the active organization (Sara acting in Org1 → Org1's chart).
 
-The tab context is a **hint, not trust** (P02 knowledge §2 rule 3): the backend re-derives the entity and its real organization from the database and re-checks membership (P02 knowledge §6) before answering. A tampered tab payload must never widen access.
+Conversation history is a **hint, not trust** (P02 knowledge §2 rule 3): the backend re-derives the entity and its real organization from the database and re-checks membership (P02 knowledge §6) before answering. A forged `conversation_id` belonging to another user/org must resolve nothing.
 
 ## 5. Ambiguity — clarify with options, never guess
 
-**Ambiguity** means the text could honestly mean two different things: two units named "Data" (in one org, or across orgs), a name matching two persons, or an active tab that cannot supply the missing slot (ask "who manages this unit?" on the Benchmarks tab — there is no unit there).
+**Ambiguity** means the text could honestly mean two different things: two units named "Data" (in one org, or across orgs), a name matching two persons, or no entity available to supply the missing slot (ask "who manages this unit?" in a *fresh* conversation — nothing has been discussed there yet).
 
-Deterministic behaviour, in order: if exactly one candidate fits the resolved scope (active org, permissions), use it. If several fit — or none does — return a **clarification**: option buttons listing the candidates (or naming what is needed: "open a unit tab or name one"). The user picks; the picked option re-enters the same pipeline. This is also the security shape: guessing across orgs could leak another tenant's existence (P02 knowledge §2 rule 2, 404-not-403).
+Deterministic behaviour, in order: if exactly one candidate fits the resolved scope (active org, permissions), use it. If several fit — or none does — return a **clarification**: option buttons listing the candidates (or naming what is needed: "which unit?"). The user picks; the picked option re-enters the same pipeline. This is also the security shape: guessing across orgs could leak another tenant's existence (P02 knowledge §2 rule 2, 404-not-403).
 
 ## 6. RBAC read gate — permission derived from assignments
 
@@ -70,17 +70,18 @@ Deterministic behaviour, in order: if exactly one candidate fits the resolved sc
 
 Phase 3 read intents require membership of the active org. Denial is an explicit refusal naming the required role — never a silent empty result (P01 knowledge §1.1, "explicit errors"). The gate sits *after* resolution and *before* execution, and the same gate will guard Phase 4 writes and Phase 13 LLM proposals alike (plan §2 step 3).
 
-## 7. Tab addressing — refresh in place vs open/focus
+## 7. Conversations and tabs — UI state vs backend identity
 
-Every structured answer is **addressed to a target tab** (plan §2 step 4). Tabs are deduplicated by **kind + entity + org** (e.g. `org_chart/Org1`, `unit/IT/Org1`):
+**Each tab is one conversation, and tabs are UI-only.** The frontend maps tab → `conversation_id` locally; switching, opening, and closing tabs never calls the backend and never appears in any transcript. The backend's only handle is the `conversation_id` on each chat request, and every structured answer renders in the conversation it was asked in (the frontend routes by that id) — plan §2 step 4. There is no target-tab addressing, no tab deduplication, and no tab intents in the registry.
 
 | Situation | Behaviour |
 |---|---|
-| Answer is same kind+entity as the active tab | Refresh that tab in place; other tabs' state untouched |
-| Different entity/kind | Open its tab (or focus the existing one), activate it |
-| Reading a unit from the chart tab | Opens/focuses that unit's tab; chart tab keeps its state |
+| Command asked in conversation A | Answer renders in A's transcript + workspace; conversation B (another tab) untouched |
+| Implicit reference ("this unit") | Resolved from A's history only — never from B's, never from which tab is visible |
+| User switches/closes a tab | Frontend state change only; B's stored transcript server-side is unaffected |
+| Same conversation in two tabs / history list | **Deferred** (plan stretch backlog) — until then, one conversation per tab |
 
-Clicking/closing a tab *header* is local UI state (no command, like unsaved editor state) — but the same actions **by command** (`switch_tab`, `close_tab`, «این تب را ببند») go through chat and appear in the transcript. Closing the active tab activates a neighbour (right, else left, else the empty-state placeholder).
+Closing a tab with unsaved local editor state asks locally first (the Phase 1 unsaved-state exception); closing a tab does not delete server-side conversation history in this phase.
 
 ## 8. Chart through chat — removing the direct path
 
@@ -88,22 +89,22 @@ Phase 2 rendered the chart by a direct component fetch — a deliberate temporar
 
 ## 9. Telemetry and routing tests — proving it, not claiming it
 
-**Telemetry** here is one stored event per routing: `CommandRouted{source: button|rule|llm, intent, latency_ms, llm_used, target_tab_kind, target_tab_id}` (plan §2 step 6). **Latency** is wall-clock milliseconds from request to answer. In Phase 3 `source` is only `button` or `rule` and `llm_used` is always `false` — that is the measurable proof behind the `rule · no LLM → tab: …` chip, and it feeds Phase 7's `command_routing` benchmark (rule-hit and misroute rates) and Phase 20's dashboard. "LLM savings" without these events would be an invented number — forbidden by plan §5.
+**Telemetry** here is one stored event per routing: `CommandRouted{source: button|rule|llm, intent, latency_ms, llm_used, conversation_id}` (plan §2 step 6). **Latency** is wall-clock milliseconds from request to answer. In Phase 3 `source` is only `button` or `rule` and `llm_used` is always `false` — that is the measurable proof behind the `rule · no LLM` chip, and it feeds Phase 7's `command_routing` benchmark (rule-hit and misroute rates) and Phase 20's dashboard. "LLM savings" without these events would be an invented number — forbidden by plan §5.
 
-Done-when tests (guide §5): **routing tests** — pytest cases asserting text → intent + slots + target — covering **≥2 EN + ≥2 FA phrasings per intent**, the ambiguity path (options, no guess), and active-tab cases ("who manages this unit?" → IT on the IT tab, clarification on the Benchmarks tab, identical text). FA phrasings are tested from day one (§2), not added later.
+Done-when tests (guide §5): **routing tests** — pytest cases asserting text → intent + slots + result — covering **≥2 EN + ≥2 FA phrasings per intent**, the ambiguity path (options, no guess), and conversation-context cases ("who manages this unit?" after discussing IT *in the same conversation* → IT's manager; identical text in a fresh conversation → clarification). FA phrasings are tested from day one (§2), not added later.
 
 ## 10. Worked examples — tracing commands end to end
 
 A **token** is one word after normalization splits the text on spaces. Matching tries registry patterns **in declared order**; the first pattern whose tokens fit (fixed words equal, `{slots}` capturing the rest) wins — so more specific patterns are declared before generic ones, and the result is reproducible.
 
-| Input (context) | Intent + slots | Resolution | Answer → tab |
+| Input (context) | Intent + slots | Resolution | Answer |
 |---|---|---|---|
-| Nav click **Organization Chart** | `show_org_chart {}` | active org (Org1) | chart data → Organization Chart tab opens/focuses |
-| «نمودار سازمانی را نشان بده» (chart tab active) | `show_org_chart {}` | active org (Org1) | same tab refreshed in place, no duplicate |
-| "who is in the IT unit?" | `show_unit {unit: "IT"}` | explicit "IT" in active org → Org1/IT row | member list → IT unit tab |
-| "who manages this unit?" (IT tab active) | `who_manages {unit: missing}` | active-tab context → Org1/IT | IT's manager (`manager_person_id`, P02 §5) |
-| "who manages this unit?" (Benchmarks tab active) | `who_manages {unit: missing}` | active tab holds no unit → clarification | options: "open a unit tab or name one" |
-| "show the Support unit" (IT tab active) | `show_unit {unit: "Support"}` | explicit beats active tab | Support tab opens/focuses; IT tab untouched |
+| Nav click **Organization Chart** | `show_org_chart {}` | active org (Org1) | chart data in current conversation |
+| «نمودار سازمانی را نشان بده» (same conversation) | `show_org_chart {}` | active org (Org1) | chart again in this conversation |
+| "who is in the IT unit?" | `show_unit {unit: "IT"}` | explicit "IT" in active org → Org1/IT row | member list in this conversation |
+| "who manages this unit?" (IT discussed earlier *in this conversation*) | `who_manages {unit: missing}` | conversation history → Org1/IT | IT's manager (`manager_person_id`, P02 §5) |
+| "who manages this unit?" (fresh conversation/new tab) | `who_manages {unit: missing}` | no unit in this conversation's history → clarification | options: "which unit?" |
+| "show the Support unit" (IT discussed in this conversation) | `show_unit {unit: "Support"}` | explicit beats conversation history | Support shown in this conversation; earlier IT answers stay in transcript |
 | "who is in the Data unit?" (two Data units in scope) | `show_unit {unit: "Data"}` | two candidates → options | option buttons, no guess (§5) |
 | "asdf qwer" (nonsense) | no match | — | suggestions; `llm_used=false` in telemetry |
 
@@ -125,11 +126,11 @@ This simplicity is the point: behaviour is auditable line by line, tests (§9) e
 
 - **Direct REST call "for convenience"** → audit fails, transcript stops being a complete record. Chat + health only (§8).
 - **Normalizing input but not patterns/aliases** (or only EN) → FA commands match a demo and break on real keyboards; §2's table applied to *both* sides, FA tests in §9.
-- **Trusting the tab payload's `organization_id`/ids** → a crafted request reads another org. Hint → re-derive from DB → RBAC (§4, P02 §2).
+- **Trusting client-sent context** → a forged `conversation_id` or claimed org reads another tenant/user's history. Hint → re-derive from DB → RBAC (§4, P02 §2).
 - **`if text == ...` chains in components** → untestable, duplicated per screen. Registry only (§3).
 - **Skipping `CommandRouted` storage** → Phase 7 has nothing to measure; rule-hit rate becomes fiction (§9).
-- **Duplicate tabs for same kind+entity+org** → divergent local state for one unit. Deduplicate and focus (§7).
-- **Per-tab transcripts** → one shared right chat; tabs differ in *context*, not history. Splitting breaks the audit rule.
+- **Backend depending on visible-tab state** → results change when the user clicks a tab header, with no trace in any transcript. Backend context is `conversation_id` + history only (§7).
+- **Leaking one conversation's context into another** → "this unit" silently resolves from a different thread. History is per-conversation (§4); cross-conversation facts belong to long-term memory (Phase 13), never to tab visibility.
 - **Guessing on ambiguity** → wrong unit/person, possible cross-org leak. Options or clarification (§5).
 
 ## 12. Glossary
@@ -141,12 +142,12 @@ This simplicity is the point: behaviour is auditable line by line, tests (§9) e
 | ZWNJ | U+200C "نیم‌فاصله" joiner; typed inconsistently, removed for matching (plan §2) |
 | Intent / registry | Named command / the one declared list of patterns, slots, permissions |
 | Slot | Named captured hole in a pattern, e.g. `{unit}` in "who is in the {unit} unit?" |
-| Entity resolution | Text name → database row, precedence explicit → active tab → active org |
-| Implicit reference | "this unit" / "it" — resolved from the active tab's context |
-| Clarification | Deterministic options when candidates are several or the tab cannot supply a slot |
+| Entity resolution | Text name → database row, precedence explicit → conversation history → active org |
+| Implicit reference | "this unit" / "it" — resolved from *this conversation's* history |
+| Clarification | Deterministic options when candidates are several or no slot can be supplied |
 | RBAC gate | Server-side permission check from assignments in the resolved org |
-| Target tab | The workspace tab an answer refreshes or opens/focuses, deduped by kind+entity+org |
-| `CommandRouted` | Stored telemetry per routing: source, intent, latency, `llm_used`, target tab |
-| Routing test | Automated text → intent/slots/target assertion (EN+FA, ambiguity, active-tab) |
+| Conversation (tab) | One thread per UI tab; tab is frontend-only state, backend sees only `conversation_id` |
+| `CommandRouted` | Stored telemetry per routing: source, intent, latency, `llm_used`, `conversation_id` |
+| Routing test | Automated text → intent/slots/result assertion (EN+FA, ambiguity, conversation-context) |
 
 **Next step:** the hands-on sequence — normalization + registry + `show_org_chart` first, remaining reads second, then nav launchers and the direct-path removal — is in [`phase-03-command-engine-read.md`](phase-03-command-engine-read.md) §3–§5.

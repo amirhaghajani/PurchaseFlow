@@ -14,7 +14,7 @@
 
 | Habit | Meaning | PurchaseFlow example |
 |---|---|---|
-| **Names reveal intent** | Variables/functions named for *what/why*, not *how* | `show_org_chart`, `FakeLLMProvider`, `active_tab_id` — not `do_thing()`, `x`, `data2` |
+| **Names reveal intent** | Variables/functions named for *what/why*, not *how* | `show_org_chart`, `FakeLLMProvider`, `conversation_id` — not `do_thing()`, `x`, `data2` |
 | **Small functions, one job each** | A function does one thing, at one level of abstraction | `normalize_text()` only normalizes; it does not also match intents or touch the DB |
 | **Single responsibility** | One module/reason to change | The intent *registry* declares patterns; the router *executes* them; neither does the other's job |
 | **DRY — don't repeat yourself** | One copy of each piece of knowledge | All actions go through one `ChatRouter` path — never a second direct API call copied into a component |
@@ -306,7 +306,7 @@ Illustrative service fragment:
 
 ### 10.3 Shell invariants built in Phase 1
 
-Right chat always visible, one transcript; left multi-tab workspace, one active tab whose context rides along with every chat message (targeting logic itself lands in Phase 3); nav = command launchers; frontend calls only chat + health; backend stops → error state, never white screen. Full rules: phase-01 guide §1.2.
+Right chat always visible; **each tab is one conversation** (own transcript + answers, tabs are UI-only — the backend receives `conversation_id`, never tab state; opening one conversation in two tabs is deferred); nav = command launchers into the current conversation; frontend calls only chat + health; backend stops → error state, never white screen. Full rules: phase-01 guide §1.2.
 
 ## 11. Troubleshooting (Phase 1 edition)
 

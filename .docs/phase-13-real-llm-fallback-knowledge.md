@@ -114,9 +114,18 @@ Every routing already emits `CommandRouted` (plan §2 step 6). Phase 13 extends 
 | `latency_ms` | total routing time; for LLM events, includes provider wait |
 | `llm_used` | true only when a provider call was made |
 | `llm_cost` (new) | provider cost charged for that call, as reported/estimated per the provider's pricing |
-| `target_tab_kind/id` | active-tab targeting (unchanged from Phase 3) |
+| `conversation_id` (Phase 3) | which conversation routed (tabs are UI-only, never sent) |
 
 From these events you can answer, on the Benchmarks panel (Phase 7/13 UI test): rule-hit rate, LLM-fallback rate, % of queries never reaching an LLM, median latency per source, and cost per successfully routed command. Phase 20 turns the same counters into dashboards; Phase 13's job is honest per-event recording. **Record nulls as nulls** (§6): a provider that does not report cost gives you an unknown, never a fabricated zero.
+
+### 5.1 Long-term memory — facts that outlive one conversation
+
+A **conversation** is ephemeral working context: its history (Phase 3 §4) helps resolve "this unit" *inside that thread only*. **Long-term memory** is the durable, cross-conversation layer built in this phase: a `memories` store keyed by **person** (and `organization_id` when the fact is org-specific) — never by conversation. Typical entries: "usual warehouse is Tehran-1", "my default category is IT", "call me Sara" (preference facts a user asks the system to keep).
+
+- **Read path:** resolution precedence (plan §2 step 2) is explicit text → this conversation's history → **memory defaults** → active org/person. Memory only supplies *defaults*; it never overrides explicit text or database facts, and reads are permission-checked like any other data (your memory in your org scope).
+- **Write path:** only via confirmed commands — `remember_fact` / `forget_fact` intents through the same pipeline as every write (resolution → RBAC → confirmation card → audit). The LLM may *propose* "shall I remember X?" but nothing is stored silently from chat text or model output.
+- **Provenance & deletion:** each row keeps its source `conversation_id` for audit ("where did you learn that?"), and `forget …` deletes it — memory that cannot be forgotten is a liability, not a feature.
+- **Teachable distinction:** conversation history answers *"what are we talking about?"*; long-term memory answers *"what do I know about working with this person?"* Mixing them (e.g. resolving from another conversation's history because its tab was visible) is exactly what the tab=UI-only rule forbids (Phase 3 knowledge §7).
 
 ## 6. Benchmarks — fake vs real vs rules
 
@@ -161,7 +170,8 @@ The safety suite is a set of test commands that **must be refused from any sourc
 | Environment variable | Startup-injected config (`LLM_*`); secrets live here, never in code/images |
 | Timeout | Deadline for one provider call; expiry = failed call |
 | Fail-soft | Provider failure degrades to suggestions/manual UI; rule commands unaffected |
-| `CommandRouted` telemetry | Per-routing event: source, intent, latency, `llm_used`, cost, target tab |
+| `CommandRouted` telemetry | Per-routing event: source, intent, latency, `llm_used`, cost, `conversation_id` |
+| Long-term memory | Persistent per-person/org facts (`memories` table); cross-conversation defaults, written only via confirmed commands (§5.1) |
 | Rule-hit / fallback rate | Share of queries resolved by rules vs reaching the LLM — the economics proof |
 | Fake-vs-real benchmark | Same suites via fake/rules/real providers; nulls reported as nulls |
 | Prompt injection | Manipulative input trying to make the model propose forbidden actions — gates still refuse |

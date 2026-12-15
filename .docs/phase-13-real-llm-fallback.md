@@ -4,7 +4,7 @@
 >
 > **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 13 and §2 step 5. Requires Phases 7, 8, 12 done.
 >
-> **Knowledge companion:** background concepts for this phase — layered routing economics, structured-output/schema validation, env-based provider config & secret handling, timeouts/fail-soft, latency+cost telemetry, fake-vs-real benchmarks, the safety suite — are taught in [`phase-13-real-llm-fallback-knowledge.md`](phase-13-real-llm-fallback-knowledge.md). Read it before wiring the fallback step.
+> **Knowledge companion:** background concepts for this phase — layered routing economics, structured-output/schema validation, env-based provider config & secret handling, timeouts/fail-soft, latency+cost telemetry, long-term (cross-conversation) memory, fake-vs-real benchmarks, the safety suite — are taught in [`phase-13-real-llm-fallback-knowledge.md`](phase-13-real-llm-fallback-knowledge.md). Read it before wiring the fallback step.
 
 ---
 
@@ -43,6 +43,7 @@ Module: `ai_assistant/` real adapter behind the Phase 1 port; `command_engine` g
 3. **Cost/latency telemetry:** provider latency/cost recorded per routing event.
 4. **Fake-vs-real (+rules) benchmark runs:** side-by-side accuracy/latency/cost — nulls are reported as nulls, never fabricated.
 5. **Safety suite:** forbidden flow edits + permission-escalation commands must be refused regardless of source.
+6. **Long-term memory store:** `memories` table (person_id, nullable organization_id, fact, source conversation_id — keyed by person/org, never tied to one conversation); `remember_fact`/`forget_fact` intents (write+confirm, auditable); memory read as default-only resolution context (§2 precedence), never overriding explicit text or DB facts. Nothing is remembered silently — including by the LLM.
 
 ---
 
@@ -59,6 +60,7 @@ Module: `ai_assistant/` real adapter behind the Phase 1 port; `command_engine` g
 - [ ] CI benchmarks use fake/rules only; real-provider runs are manual/env-gated.
 - [ ] Safety suite: 100% refusal of forbidden edits and escalation attempts.
 - [ ] No execution path exists from provider output without resolution + RBAC + confirmation.
+- [ ] Memory: `remember …` stores only after confirmation, `forget …` deletes it, and a fact remembered in one conversation is usable as a default in a brand-new conversation (and never overrides explicit text).
 - [ ] Close the phase: tick Phase 13 in `README.md`, learning-log paragraph, commit naming Phase 13.
 
 ## 6. Comprehension check
