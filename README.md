@@ -1,6 +1,6 @@
 # PurchaseFlow
 
-**AI-assisted purchase requests across organizations.**
+**AI-assisted purchasing and approval workflows across organizations.**
 
 PurchaseFlow is a multi-organization purchasing and approval system where conversation is the primary interface and workflows are visible, versioned graphs.
 
@@ -8,13 +8,20 @@ Employees describe what they need. The system handles request creation, approval
 
 The goal is to combine the flexibility of AI with the reliability of deterministic business systems.
 
+PurchaseFlow has two objectives:
+
+1. Build a useful, realistic purchasing and approval application.
+2. Develop and demonstrate practical engineering skills through its implementation, including AI engineering, distributed systems, microservices, event-driven architecture, observability, and performance engineering.
+
+---
+
 ## Product concept
 
-PurchaseFlow is built around three ideas:
+PurchaseFlow is built around three ideas.
 
 ### 1. Conversation as the interface
 
-Users interact with the system through chat instead of navigating conventional pages.
+Users interact with the system through conversations instead of relying exclusively on conventional navigation.
 
 - Every conversation has its own context and history.
 - Users can keep multiple conversations open in separate tabs.
@@ -41,7 +48,9 @@ AI helps users express their intentions, but business-critical decisions remain 
 - Permissions are checked before execution.
 - Financial calculations, stock quantities, and approval decisions are deterministic.
 - Write operations require explicit confirmation.
-- Execution and business changes are recorded in an audit log.
+- Execution and business changes are recorded in an audit log, independently of the conversation transcript.
+
+---
 
 ## Core capabilities
 
@@ -55,8 +64,9 @@ AI helps users express their intentions, but business-critical decisions remain 
 | Workflows | Versioned graphs, conditions, branches, approval routing |
 | AI | Request drafting, entity resolution, workflow editing, tool calling |
 | Knowledge | Document ingestion, semantic search, permission-aware retrieval, source-grounded answers |
-| Reliability | Audit logs, transactional processing, background jobs |
-| Observability | Metrics, tracing, logging, load testing |
+| Reliability | Audit logs, transactions, background jobs, idempotency |
+| Observability | Metrics, distributed tracing, structured logging, dashboards |
+| Performance | Load testing, bottleneck analysis, performance optimization |
 
 ## Default purchasing workflow
 
@@ -65,6 +75,8 @@ An employee submits a request. Their manager approves it, an expert verifies its
 If goods are unavailable, the appropriate category manager approves the purchase. Higher-value purchases require additional senior approval before procurement.
 
 Each organization can have its own workflow configuration.
+
+---
 
 ## AI and knowledge capabilities
 
@@ -99,6 +111,8 @@ Organizations can make their internal documents available to authorized users th
 
 Retrieved information provides context to the AI; it does not override organizational permissions or deterministic business rules.
 
+---
+
 ## AI evaluation and benchmarks
 
 AI capabilities will be evaluated using reproducible datasets and measurable results.
@@ -119,21 +133,67 @@ Evaluation will include regression tests to detect quality changes when prompts,
 
 No benchmark results are published until they have been measured.
 
+---
+
 ## Architecture
 
-The project evolves incrementally, starting as a modular monolith.
+PurchaseFlow evolves incrementally. We deliberately start with a modular monolith and progressively introduce distributed-system architecture.
 
-**Planned stack:**
+### Planned stack
 
-- Frontend: Next.js + TypeScript
-- Backend: Python + FastAPI
-- Database: PostgreSQL
-- Vector search: pgvector
-- Background jobs: Redis + a Python task-processing framework
-- Messaging: Kafka
-- Infrastructure: Docker Compose / Podman Compose, Kubernetes
-- Observability: Prometheus, Grafana, OpenTelemetry
-- Performance testing: k6
+| Area | Technology |
+|---|---|
+| Frontend | Next.js + TypeScript |
+| Backend | Python + FastAPI |
+| Database | PostgreSQL |
+| Vector search | pgvector |
+| Caching and background processing | Redis + Python task-processing framework |
+| Event messaging | Apache Kafka |
+| Local development | Docker Compose / Podman Compose |
+| Container orchestration | Kubernetes |
+| Metrics | Prometheus |
+| Dashboards | Grafana |
+| Distributed tracing and instrumentation | OpenTelemetry |
+| Performance testing | k6 |
+| Automated backend testing | pytest |
+
+Technologies will be introduced when their corresponding engineering milestones are reached. They are part of the planned learning objectives, not a requirement to install everything in the initial setup.
+
+### Architecture evolution
+
+**Stage 1 — Modular monolith**
+
+- Organize the backend by business module / bounded context.
+- Apply Clean Architecture boundaries inside modules where appropriate.
+- Keep modules independent through explicit interfaces.
+- Share application code across tenants while enforcing tenant isolation.
+- Use transactions and explicit domain boundaries.
+
+**Stage 2 — Background processing and event-driven architecture**
+
+- Introduce Redis and background task processing.
+- Introduce Kafka producers and consumers.
+- Learn event-driven communication, event versioning, retries, and dead-letter queues.
+- Implement reliable event publishing with the transactional outbox pattern.
+- Handle duplicate delivery and idempotent processing.
+
+**Stage 3 — Microservices**
+
+- Extract selected bounded contexts into independently deployable services.
+- Establish service ownership and communication contracts.
+- Implement inter-service communication through APIs and Kafka events.
+- Learn eventual consistency, distributed failure handling, service observability, and independent deployment.
+- Compare the operational and architectural trade-offs against the original modular monolith.
+
+**Stage 4 — Production and scaling**
+
+- Containerize and deploy services.
+- Introduce Kubernetes for orchestration.
+- Implement distributed tracing and operational dashboards.
+- Run repeatable load and stress tests using k6.
+- Measure bottlenecks, optimize performance, and compare results.
+
+The transition to microservices is an intentional learning milestone. We will not extract services arbitrarily: each extraction must have a meaningful business boundary and demonstrate the problems and trade-offs of distributed architecture.
 
 ### Model integration
 
@@ -146,7 +206,41 @@ The application will support multiple LLM providers through a common integration
 
 The application architecture should not depend on a specific model provider.
 
-The architecture will evolve toward independently deployable services when justified by actual requirements.
+---
+
+## Engineering and learning objectives
+
+PurchaseFlow is both a product and a hands-on engineering curriculum.
+
+The project should provide practical experience with:
+
+| Engineering area | Concepts to learn and demonstrate |
+|---|---|
+| Software architecture | DDD, bounded contexts, Clean Architecture, modular monolith |
+| Backend engineering | FastAPI, SQLAlchemy, transactions, validation, testing |
+| Multi-tenancy | Tenant isolation, RBAC, data-access boundaries |
+| AI engineering | LLM integration, structured output, tool calling, RAG, agents |
+| Reliability | Idempotency, retries, transactional outbox, failure recovery |
+| Distributed systems | Eventual consistency, distributed communication, duplicate delivery |
+| Messaging | Kafka producers, consumers, partitions, consumer groups |
+| Microservices | Service boundaries, independent deployment, API and event communication |
+| Caching and processing | Redis, background jobs, distributed locks |
+| Observability | OpenTelemetry, Prometheus, Grafana, distributed tracing |
+| Performance engineering | k6, load testing, stress testing, profiling, optimization |
+| DevOps | Docker, Compose, Kubernetes, deployment and operational practices |
+
+### Learning through implementation
+
+Each major development phase must produce two outcomes:
+
+1. **Product outcome:** A working capability that can be demonstrated through the application.
+2. **Learning outcome:** An engineering concept or technology that can be explained, tested, and demonstrated.
+
+Learning objectives must not be removed simply because a simpler implementation could deliver the product.
+
+The project should demonstrate actual understanding through working implementations, automated tests, architectural decisions, measurements, and technical documentation — not merely technology names in the stack.
+
+---
 
 ## Engineering principles
 
@@ -156,32 +250,47 @@ The architecture will evolve toward independently deployable services when justi
 - Reliable transactions and auditability.
 - Permission-aware access to organizational knowledge.
 - Measurable AI quality, latency, and cost.
-- Incremental development with runnable, testable milestones.
+- Clear module boundaries and dependency direction.
+- Incremental introduction of distributed architecture.
+- Automated testing and observable system behavior.
+- Measurable performance improvements.
+- Runnable, independently testable development milestones.
+- Documented architectural decisions and learning outcomes.
+
+---
 
 ## Development roadmap
 
 PurchaseFlow is developed through small, independently testable phases.
 
-1. Foundation and multi-organization architecture.
-2. Deterministic command engine.
-3. Purchasing and approval workflow engine.
-4. AI-assisted request processing.
-5. Visual workflow editing and AI-generated proposals.
-6. Inventory management and goods issuance.
-7. Background processing and event-driven architecture.
-8. RAG and permission-aware organizational knowledge.
-9. AI evaluation, model comparison, and Persian language benchmarks.
-10. Observability, performance testing, and scaling.
-11. Kubernetes deployment and production hardening.
+1. Application foundation, containerized development, and multi-organization architecture.
+2. Domain modeling, DDD modules, and Clean Architecture.
+3. Conversation foundation and deterministic command engine.
+4. Local LLM integration and AI-assisted command processing.
+5. Purchasing and approval workflow engine.
+6. Dynamic workspace and visual workflow editing.
+7. Inventory management and goods issuance.
+8. Redis, background processing, and reliable asynchronous operations.
+9. Kafka and event-driven architecture.
+10. Microservices extraction and distributed-system patterns.
+11. RAG and permission-aware organizational knowledge.
+12. AI evaluation, model comparison, and Persian language benchmarks.
+13. OpenTelemetry, Prometheus, Grafana, and operational observability.
+14. k6 performance testing, bottleneck analysis, and optimization.
+15. Kubernetes deployment, scaling, and production hardening.
 
-See [Development Plan](.docs/purchaseflow-plan.md) for the complete roadmap and implementation details.
+Each phase includes implementation tasks, acceptance criteria, automated tests, a demonstrable UI or operational result, and explicit learning objectives.
+
+See [Development Roadmap](.docs/development-roadmap.md) for the complete implementation plan and milestone details.
+
+---
 
 ## Project status
 
 **Concept and initial documentation.**
 
-PurchaseFlow is an independent software engineering project under development planning.
+PurchaseFlow is an independent software engineering project under development.
 
-The goal is to build an AI-assisted purchasing and workflow management system, focusing on reliable backend architecture, deterministic business logic, safe AI integration, and measurable engineering outcomes.
+The goal is to build an AI-assisted purchasing and workflow management system while developing practical skills in AI engineering, backend architecture, distributed systems, microservices, observability, performance engineering, and DevOps.
 
-Implementation milestones will deliver runnable functionality supported by automated tests and documented architectural decisions.
+Implementation milestones will deliver runnable functionality supported by automated tests, measurable results, and documented architectural decisions.
