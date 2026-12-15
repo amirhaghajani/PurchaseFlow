@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Step activations, decisions, and endings notify the right people exactly once (bell UI), and long-pending steps earn reminders on a schedule — safely, even if the worker restarts.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 16. Requires Phase 15 done (real identities to notify).
+>
+> **Knowledge companion:** background concepts for this phase — Celery broker/worker/beat/tasks, at-least-once delivery, exactly-one effect via unique keys/idempotency, per-org reminder thresholds, the email stub adapter behind a port, worker kill/restart safety — are taught in [`phase-16-notifications-reminders-knowledge.md`](phase-16-notifications-reminders-knowledge.md). Read it before scheduling the first reminder task.
 
 ---
 

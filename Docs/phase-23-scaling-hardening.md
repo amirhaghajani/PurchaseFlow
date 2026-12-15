@@ -3,6 +3,8 @@
 > **Goal in one sentence:** The system proves it scales and degrades correctly under scripted load — HPA on the Phase 21 bottleneck, pod-kill drills for each extracted service, non-root/secrets hardening — all repeatable from the runbook alone.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 23. Requires Phases 21 and 22 done. Last numbered phase; stretch backlog items get their own mini-plans when reached.
+>
+> **Knowledge companion:** background concepts for this phase — statelessness as scaling prerequisite, HPA on the measured bottleneck, pod-kill drills, failure isolation and blast radius, security hardening checklist, runbook repeatability — are taught in [`phase-23-scaling-hardening-knowledge.md`](phase-23-scaling-hardening-knowledge.md). Read it before binding the HPA and scripting the drills.
 
 ---
 

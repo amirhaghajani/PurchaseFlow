@@ -3,6 +3,8 @@
 > **Goal in one sentence:** AI-adjacent quality becomes a number — a versioned golden-dataset runner scores command routing (EN/FA), extraction, classification, and flow-edit shapes, and the Benchmarks workspace renders the results.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 7. Requires Phases 3–4 (routing + fixtures) and Phase 6 done.
+>
+> **Knowledge companion:** background concepts for this phase — golden JSONL datasets and versioning, runner design (`--suite`, `--provider fake|real|rules`), metrics (intent accuracy EN/FA separately, slot accuracy, rule-hit, misroute, simulated LLM-fallback, latency percentiles), fake-provider intelligence, telemetry→dataset flywheel, honest measured results only — are taught in [`phase-07-benchmark-harness-knowledge.md`](phase-07-benchmark-harness-knowledge.md). Read it before seeding suites and writing the runner.
 
 ---
 

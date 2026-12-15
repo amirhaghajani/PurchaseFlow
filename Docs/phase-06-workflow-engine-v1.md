@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Submitted requests actually move: the engine walks the pinned version's graph (linear v1), activates steps for eligible people, and records approve/reject decisions until the end node.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 6. Requires Phase 5 done.
+>
+> **Knowledge companion:** background concepts for this phase — graph execution semantics over the pinned version, StepInstance state machine, eligibility from assignments (role match in the request org, resolved at activation), segregation of duties (actor ≠ requester), `advance()` invariants and out-of-order impossibility, inbox derivation, stepper as pure render — are taught in [`phase-06-workflow-engine-v1-knowledge.md`](phase-06-workflow-engine-v1-knowledge.md). Read it before building `advance()`.
 
 ---
 

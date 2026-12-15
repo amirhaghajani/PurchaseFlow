@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Humans can safely edit flows — clone to draft, edit nodes with live preview, validate, publish a new immutable version — and explicitly reassign an org×category to it via a confirmed chat command.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 11. Requires Phases 9 and 10 done.
+>
+> **Knowledge companion:** background concepts for this phase — draft/published lifecycle and published-version immutability, clone-to-draft, six node-type editor fields, domain graph validation rules, publish ≠ assign, explicit assignment upgrade, pinning test — are taught in [`phase-11-workflow-editing-manual-knowledge.md`](phase-11-workflow-editing-manual-knowledge.md). Read it before building the editor.
 
 ---
 

@@ -3,6 +3,8 @@
 > **Goal in one sentence:** “Add CTO approval for purchases over 500M on the IT flow” becomes a validated draft + graph diff preview via a fake parser — published only through Phase 11's path, never by the AI directly.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 12. Requires Phases 7 and 11 done.
+>
+> **Knowledge companion:** background concepts for this phase — NL→structured graph ops with a fake rule parser, proposal→validate→policy→diff→confirm→publish pipeline, pre-parse RBAC, policy-as-code (protected approvals, immutable start/end), diff preview semantics, safety refusals — are taught in [`phase-12-ai-flow-editing-knowledge.md`](phase-12-ai-flow-editing-knowledge.md). Read it before writing `propose_flow_edit`.
 
 ---
 

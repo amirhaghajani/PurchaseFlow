@@ -3,6 +3,8 @@
 > **Goal in one sentence:** The Phase 16 notifications module becomes its own compose service consuming Kafka — idempotent by event id, DLQ + redrive documented — while core flows keep working (degraded bell) when it is down.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 18. Requires Phases 16 and 17 done.
+>
+> **Knowledge companion:** background concepts for this phase — service extraction mechanics, strangler cutover, idempotent consumers by event id, DLQ + redrive, graceful degradation, backfill — are taught in [`phase-18-notification-service-knowledge.md`](phase-18-notification-service-knowledge.md). Read it before building the consumer and the stop/restart drill.
 
 ---
 

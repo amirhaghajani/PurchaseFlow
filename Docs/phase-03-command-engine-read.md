@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Typed text (English or Persian) and every nav button execute read commands through one deterministic pipeline — `ChatRouter` — with zero LLM calls, visible routing chips, stored telemetry, and answers that land in (or refresh) the correct left-workspace tab: the right-side text works on the **active tab**.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 3 and §2. Requires Phase 2 done.
+>
+> **Knowledge companion:** background concepts for this phase — EN/FA normalization rules (Arabic ي/ك, ZWNJ, ة/ه), intent registry and slot capture, entity-resolution precedence (explicit → active tab → active org), ambiguity clarification, RBAC read gate, tab addressing, `CommandRouted` telemetry, routing tests — are taught in [`phase-03-command-engine-read-knowledge.md`](phase-03-command-engine-read-knowledge.md). Read it before building normalization and the registry.
 
 ---
 

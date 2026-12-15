@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Every write (including command executions) atomically writes its domain row(s) *and* an outbox event in one transaction; a relay publishes versioned events to single-node Kafka (KRaft) with zero dual-write loss.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 17. Requires Phase 16 done. UI behavior must not change.
+>
+> **Knowledge companion:** background concepts for this phase — the dual-write problem, the transactional outbox, relay design, Kafka KRaft mode (no Zookeeper), versioned ids-only events, at-least-once publishing, console inspection — are taught in [`phase-17-outbox-kafka-knowledge.md`](phase-17-outbox-kafka-knowledge.md). Read it before writing the outbox helper.
 
 ---
 

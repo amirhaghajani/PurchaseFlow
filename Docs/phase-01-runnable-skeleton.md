@@ -3,6 +3,8 @@
 > **Goal in one sentence:** One command (`docker compose up --build` **or** `podman compose up --build` / `podman-compose up --build`) starts Postgres, Redis, backend, and frontend — and the fixed two-column chat shell proves the UI can talk to the backend through a fake AI provider port.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 1. Requires Phase 0 done. Master plan: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md).
+>
+> **Knowledge companion:** background concepts for this phase — clean code, domain-driven design, project structure, Docker/Podman, Dockerfile, build, networks, ports, volumes, troubleshooting — are taught in [`phase-01-runnable-skeleton-knowledge.md`](phase-01-runnable-skeleton-knowledge.md). Read it before Session (a).
 
 ---
 

@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Every route/intent, routing-economics counter (rule vs LLM), latency, and consumer lag is metered and traced — dashboards provisioned entirely from code in a compose profile.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 20. Requires Phases 17–19 done (Kafka + extracted services to observe).
+>
+> **Knowledge companion:** background concepts for this phase — observability pillars, Prometheus pull/labels/cardinality, RED signals, routing-economics counters, trace propagation over Kafka headers, Grafana provisioning-as-code, SLO readouts — are taught in [`phase-20-observability-knowledge.md`](phase-20-observability-knowledge.md). Read it before instrumenting services and provisioning dashboards.
 
 ---
 

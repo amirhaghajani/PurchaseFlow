@@ -3,6 +3,8 @@
 > **Goal in one sentence:** The exact Compose containers run on a local k3d cluster via manifests — Deployments/Services/Ingress, ConfigMaps/Secrets, readiness-tied probes — and the golden path works through ingress with safe rollout/undo.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 22 and §6 Q6. Requires Phase 21 done. Cloud is out of scope; Postgres/Kafka stay external for now (explicit boundary).
+>
+> **Knowledge companion:** background concepts for this phase — declarative desired state and reconciliation, Deployment/Service/Ingress/ConfigMap/Secret, readiness vs liveness probes tied to `/health`, requests/limits, rollout/undo, k3d local cluster and its Docker-API caveat — are taught in [`phase-22-kubernetes-k3d-knowledge.md`](phase-22-kubernetes-k3d-knowledge.md). Read it before writing the manifests and the runbook.
 
 ---
 

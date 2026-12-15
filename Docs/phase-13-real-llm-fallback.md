@@ -3,6 +3,8 @@
 > **Goal in one sentence:** Unmatched text finally reaches a real (env-configured, OpenAI-compatible) LLM — which may only *propose* the same structured command through entity-resolution, RBAC, and confirmation, with latency/cost recorded and a safety suite proving refusals.
 >
 > **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 13 and §2 step 5. Requires Phases 7, 8, 12 done.
+>
+> **Knowledge companion:** background concepts for this phase — layered routing economics, structured-output/schema validation, env-based provider config & secret handling, timeouts/fail-soft, latency+cost telemetry, fake-vs-real benchmarks, the safety suite — are taught in [`phase-13-real-llm-fallback-knowledge.md`](phase-13-real-llm-fallback-knowledge.md). Read it before wiring the fallback step.
 
 ---
 
