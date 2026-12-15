@@ -53,7 +53,8 @@ AI helps users express their intentions, but business-critical decisions remain 
 | Commands | English and Persian, deterministic routing, AI fallback |
 | Purchasing | Purchase requests, stock checks, goods issuance |
 | Workflows | Versioned graphs, conditions, branches, approval routing |
-| AI | Request drafting, entity resolution, workflow editing |
+| AI | Request drafting, entity resolution, workflow editing, tool calling |
+| Knowledge | Document ingestion, semantic search, permission-aware retrieval, source-grounded answers |
 | Reliability | Audit logs, transactional processing, background jobs |
 | Observability | Metrics, tracing, logging, load testing |
 
@@ -65,6 +66,59 @@ If goods are unavailable, the appropriate category manager approves the purchase
 
 Each organization can have its own workflow configuration.
 
+## AI and knowledge capabilities
+
+AI capabilities are designed around structured outputs, controlled execution, and measurable quality.
+
+### Natural-language understanding
+
+- Intent detection and command routing.
+- Entity extraction and resolution.
+- Purchase request drafting and classification.
+- English and Persian language support.
+- Persian number, date, and quantity normalization.
+- Mixed Persian-English input handling.
+
+### Tool calling and agent workflows
+
+- Structured tool definitions and argument validation.
+- Permission checks before tool execution.
+- Controlled multi-step workflows.
+- Explicit confirmation for business-critical write operations.
+- Execution results returned to the conversation as structured context.
+
+### Retrieval-augmented generation (RAG)
+
+Organizations can make their internal documents available to authorized users through natural-language conversations.
+
+- Document ingestion and processing.
+- Semantic search over organizational knowledge.
+- Permission-aware retrieval based on user and organizational access.
+- Answers grounded in retrieved documents.
+- References to source documents for verification.
+
+Retrieved information provides context to the AI; it does not override organizational permissions or deterministic business rules.
+
+## AI evaluation and benchmarks
+
+AI capabilities will be evaluated using reproducible datasets and measurable results.
+
+Planned benchmark suites:
+
+- Command routing and intent detection.
+- Entity resolution and extraction.
+- Purchase item, quantity, and date extraction.
+- Request classification.
+- Retrieval quality and answer faithfulness.
+- Tool selection, argument accuracy, and execution correctness.
+- Workflow editing accuracy and safety.
+- Persian and English performance.
+- Model comparison across quality, latency, and token cost.
+
+Evaluation will include regression tests to detect quality changes when prompts, models, or application logic are modified.
+
+No benchmark results are published until they have been measured.
+
 ## Architecture
 
 The project evolves incrementally, starting as a modular monolith.
@@ -74,11 +128,23 @@ The project evolves incrementally, starting as a modular monolith.
 - Frontend: Next.js + TypeScript
 - Backend: Python + FastAPI
 - Database: PostgreSQL
-- Background jobs: Redis + Celery
+- Vector search: pgvector
+- Background jobs: Redis + a Python task-processing framework
 - Messaging: Kafka
 - Infrastructure: Docker Compose / Podman Compose, Kubernetes
 - Observability: Prometheus, Grafana, OpenTelemetry
 - Performance testing: k6
+
+### Model integration
+
+The application will support multiple LLM providers through a common integration layer.
+
+- Hosted model APIs.
+- Locally served models for development and evaluation.
+- Model selection based on task requirements.
+- Comparison of model quality, latency, and cost.
+
+The application architecture should not depend on a specific model provider.
 
 The architecture will evolve toward independently deployable services when justified by actual requirements.
 
@@ -88,7 +154,8 @@ The architecture will evolve toward independently deployable services when justi
 - Explicit permissions and tenant isolation.
 - Versioned and validated workflow definitions.
 - Reliable transactions and auditability.
-- Measurable AI quality and performance.
+- Permission-aware access to organizational knowledge.
+- Measurable AI quality, latency, and cost.
 - Incremental development with runnable, testable milestones.
 
 ## Development roadmap
@@ -102,31 +169,19 @@ PurchaseFlow is developed through small, independently testable phases.
 5. Visual workflow editing and AI-generated proposals.
 6. Inventory management and goods issuance.
 7. Background processing and event-driven architecture.
-8. Observability, performance testing, and scaling.
-9. Kubernetes deployment and production hardening.
+8. RAG and permission-aware organizational knowledge.
+9. AI evaluation, model comparison, and Persian language benchmarks.
+10. Observability, performance testing, and scaling.
+11. Kubernetes deployment and production hardening.
 
 See [Development Plan](.docs/purchaseflow-plan.md) for the complete roadmap and implementation details.
 
-## Benchmarks
-
-AI capabilities will be evaluated using reproducible datasets and measurable results.
-
-Planned benchmark suites:
-
-- Command routing and entity resolution (English and Persian).
-- Purchase item and quantity extraction.
-- Request classification.
-- Workflow editing accuracy and safety.
-- Deterministic business-question answering.
-
-No benchmark results are published until they have been measured.
-
 ## Project status
 
-<em>Concept and initial documentation.</em>
+**Concept and initial documentation.**
 
-PurchaseFlow is an independent software engineering project under active development.
+PurchaseFlow is an independent software engineering project under development planning.
 
-The system is being built incrementally, with a focus on production-oriented backend architecture, reliable business workflows, AI-assisted interactions, and measurable engineering outcomes.
+The goal is to build an AI-assisted purchasing and workflow management system, focusing on reliable backend architecture, deterministic business logic, safe AI integration, and measurable engineering outcomes.
 
-Each development milestone delivers testable functionality, supported by automated tests and documented architectural decisions.
+Implementation milestones will deliver runnable functionality supported by automated tests and documented architectural decisions.
