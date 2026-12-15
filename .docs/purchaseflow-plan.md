@@ -92,7 +92,7 @@ flowchart LR
 
 ## 4. Phases — goal / build / UI test / checkpoint / learn / done-when (split points named)
 
-> **Teaching guides:** one guide per phase lives alongside this file in `Docs/` as `phase-NN-*.md` (Phase 0–23, linked from `README.md`). Each guide explains the concepts, build steps, exact UI test, and done-when checklist for its phase — read and complete them in order, never batching phases (§5).
+> **Teaching guides:** one guide per phase lives alongside this file in `.docs/` as `phase-NN-*.md` (Phase 0–23, linked from `README.md`). Each guide explains the concepts, build steps, exact UI test, and done-when checklist for its phase — read and complete them in order, never batching phases (§5).
 
 ### Phase 0 — PurchaseFlow + README
 - Build: PurchaseFlow from the start; write `README.md` per §0 (multi-org + assignment model, command-engine section with routing diagram, seeded flows, phase table unchecked, quickstart).

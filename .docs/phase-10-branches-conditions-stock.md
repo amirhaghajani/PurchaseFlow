@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** The linear engine grows real routing — category condition, expert stock-check with live stock, amount condition (CTO skipped or pending) — and Org1/Org2 run visibly different v2 variants.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 10 and §1 seeded flow. Requires Phases 6 and 9 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 10 and §1 seeded flow. Requires Phases 6 and 9 done.
 >
 > **Knowledge companion:** background concepts for this phase — backend-deterministic condition evaluation, branch/skip semantics of StepInstances, `expert_review` outcome routing, category-scoped purchase approval (IT→IT manager, Support→Support manager, never crossed), in-graph amount threshold, stock adjustments with reason, per-org v2 divergence testing — are taught in [`phase-10-branches-conditions-stock-knowledge.md`](phase-10-branches-conditions-stock-knowledge.md). Read it before publishing v2 graphs.
 

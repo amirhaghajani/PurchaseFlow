@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Measured load baselines for the hot paths — chat reads, submit bursts, inbox polling, graph fetch — with cross-org isolation asserted after the run, and only those measured numbers entering the README.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 21. Requires Phase 20 done (Dashboards to read results on).
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 21. Requires Phase 20 done (Dashboards to read results on).
 >
 > **Knowledge companion:** background concepts for this phase — k6 VUs/scenarios/ramps/thresholds/checks, p50/p95/p99 percentiles, saturation and bottlenecks, fix-one-bottleneck loop, honest baselines, post-run isolation assertions — are taught in [`phase-21-k6-baselines-knowledge.md`](phase-21-k6-baselines-knowledge.md). Read it before writing the k6 scenarios.
 

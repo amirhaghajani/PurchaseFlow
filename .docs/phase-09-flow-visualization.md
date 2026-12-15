@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Any workflow version renders as an interactive graph — with its org×category assignment chips and, on a request, the live step states overlaid on the pinned graph.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 9. Requires Phases 2 and 6 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 9. Requires Phases 2 and 6 done.
 >
 > **Knowledge companion:** background concepts for this phase — React Flow nodes/edges/handles/viewport, graph-as-pure-render-function of (version, instances), layered layout direction, assignment chips overlay, pinned-version request step-state overlay, version picker as local view state, zoom/pan basics — are taught in [`phase-09-flow-visualization-knowledge.md`](phase-09-flow-visualization-knowledge.md). Read it before building the canvas.
 

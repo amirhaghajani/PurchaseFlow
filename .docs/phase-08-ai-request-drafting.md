@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Free text (“need 3 laptops and a mouse”) becomes a prefilled, editable draft via the fake provider — the human still reviews and saves through the Phase 5 flow, and unknown items are flagged, never invented.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 8. Requires Phases 5 and 7 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 8. Requires Phases 5 and 7 done.
 >
 > **Knowledge companion:** background concepts for this phase — fake-provider extraction/classification rules, catalog-grounded entity linking, unknown-item flagging, draft-vs-save boundary, provider port reuse (deterministic fake vs real LLM later) — are taught in [`phase-08-ai-request-drafting-knowledge.md`](phase-08-ai-request-drafting-knowledge.md). Read it before building `draft_from_text`.
 

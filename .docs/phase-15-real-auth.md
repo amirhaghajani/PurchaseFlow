@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Demo impersonation becomes real login — Account↔︎Person with hashed passwords and JWT, `platform_admin` on the account, and server-side RBAC on every endpoint.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 15 and §6 Q5. Requires Phase 14 done. SSO is out of scope.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 15 and §6 Q5. Requires Phase 14 done. SSO is out of scope.
 >
 > **Knowledge companion:** background concepts for this phase — authentication vs authorization, Account-Person 1:1 and `platform_admin`, password hashing (salt, slow hashes), JWT anatomy/expiry/trade-offs, server-derived active-org context, the dev-only bypass, the endpoint trust audit — are taught in [`phase-15-real-auth-knowledge.md`](phase-15-real-auth-knowledge.md). Read it before issuing the first token.
 

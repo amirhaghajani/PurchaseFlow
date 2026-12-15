@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Employees create org-scoped purchase requests against their organization's catalog and categories; submitting resolves and pins that org×category's assigned workflow version.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 5. Requires Phases 2–4 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 5. Requires Phases 2–4 done.
 >
 > **Knowledge companion:** background concepts for this phase — draft→`in_flow` lifecycle, context-derived tenancy (never client-sent `org_id`), category and workflow-assignment resolution at submit, submit preview and the no-assignment blocker, version pinning and snapshot, catalog-bound lines — are taught in [`phase-05-purchase-requests-knowledge.md`](phase-05-purchase-requests-knowledge.md). Read it before building the create/submit flow.
 
@@ -71,7 +71,7 @@ Versions are immutable and requests outlive republishes. Pinning guarantees the 
 <details>
 <summary>2. Why must the client never send `org_id`?</summary>
 
-Client input is untrusted; server-side context from assignments is the only trustworthy scope. This is the tenancy invariant (`Docs/purchaseflow-plan.md` §5).
+Client input is untrusted; server-side context from assignments is the only trustworthy scope. This is the tenancy invariant (`.docs/purchaseflow-plan.md` §5).
 </details>
 
 ## 7. Common pitfalls

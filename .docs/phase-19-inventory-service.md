@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Catalog/warehouses/stock leave the core for their own service; the core keeps name snapshots on request lines and calls stock through a timeout-guarded port — with a flagged manual-override path when the service is down.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 19. Requires Phases 14 and 18 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 19. Requires Phases 14 and 18 done.
 >
 > **Knowledge companion:** background concepts for this phase — sync/async mix on the critical path, snapshot vs reference, timeout-guarded calls, manual-override fallback, stock events, grep-audit — are taught in [`phase-19-inventory-service-knowledge.md`](phase-19-inventory-service-knowledge.md). Read it before wiring the stock-check port and the override path.
 

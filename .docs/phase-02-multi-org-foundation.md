@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Real tenancy exists — two seeded organizations, global persons with many assignments, per-org categories/warehouses/workflows — and the organization chart renders in the left workspace under an active-organization context.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 2. Requires Phase 1 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 2. Requires Phase 1 done.
 >
 > **Knowledge companion:** background concepts for this phase — relational modeling and keys, multi-tenancy scoping, SQLAlchemy/Alembic, `parent_id` trees, seeding & JSONB graphs, the "Act as" switcher, chart rendering, tenancy testing — are taught in [`phase-02-multi-org-foundation-knowledge.md`](phase-02-multi-org-foundation-knowledge.md). Read it before building the schema.
 

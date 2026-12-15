@@ -50,12 +50,12 @@ PurchaseFlow starts docs-only, in `C:\p\purchase_flow`:
 ```text
 purchase_flow/
 ├── README.md     (PurchaseFlow contract)
-└── Docs/
+└── .docs/
     ├── purchaseflow-plan.md            (master plan)
     └── phase-NN-*.md                   (per-phase teaching guides, Phase 0–23)
 ```
 
-No code exists yet — correct for Phase 0. The deliverable of this phase is the PurchaseFlow contract itself: `README.md` (public contract) plus `Docs/purchaseflow-plan.md` (step-by-step plan), both under stable, human-readable names in `Docs/`.
+No code exists yet — correct for Phase 0. The deliverable of this phase is the PurchaseFlow contract itself: `README.md` (public contract) plus `.docs/purchaseflow-plan.md` (step-by-step plan), both under stable, human-readable names in `.docs/`.
 
 ## 3. Step-by-step: how to do this phase, and how to verify it
 
@@ -94,7 +94,7 @@ This folder is **not** yet a git repository. Phase 0 is the perfect moment for a
 
 ```powershell
 git -C C:\p\purchase_flow init
-git -C C:\p\purchase_flow add README.md Docs
+git -C C:\p\purchase_flow add README.md .docs
 git -C C:\p\purchase_flow commit -m "docs: PurchaseFlow README (Phase 0)"
 git -C C:\p\purchase_flow status
 ```
@@ -110,8 +110,8 @@ Expected: working tree clean after commit. From now on, every phase ends with a 
 | File | Role |
 |---|---|
 | `README.md` | PurchaseFlow contract (§3 map above) |
-| `Docs/purchaseflow-plan.md` | Master plan (step-by-step phases) |
-| `Docs/phase-00-purchaseflow-and-readme.md` | This guide |
+| `.docs/purchaseflow-plan.md` | Master plan (step-by-step phases) |
+| `.docs/phase-00-purchaseflow-and-readme.md` | This guide |
 
 No code files exist yet — correct for Phase 0. If you find yourself creating `backend/` in this phase, stop: that scope belongs to Phase 1.
 
@@ -122,7 +122,7 @@ No code files exist yet — correct for Phase 0. If you find yourself creating `
 - [x] A fresh reader can answer, from the README alone: *"How is data scoped per organization?"* and *"When is the LLM called — and when is it never called?"*
 - [x] Roadmap in README shows Phase 0 checked, Phases 1–23 unchecked.
 - [x] Benchmarks section claims no results.
-- [x] Links to `Docs/purchaseflow-plan.md` and this guide resolve.
+- [x] Links to `.docs/purchaseflow-plan.md` and this guide resolve.
 
 ## 6. Comprehension check (answer aloud; expand only after trying)
 
@@ -166,4 +166,4 @@ podman --version        # Podman column (Linux: also `podman compose version` on
 code --version
 ```
 
-If both are missing, install one before starting Phase 1's guide (`Docs/phase-01-runnable-skeleton.md`): Docker Desktop (Windows/macOS) or Podman + `podman-compose` (any platform, daemonless/rootless on Linux — no Docker Desktop required).
+If both are missing, install one before starting Phase 1's guide (`.docs/phase-01-runnable-skeleton.md`): Docker Desktop (Windows/macOS) or Podman + `podman-compose` (any platform, daemonless/rootless on Linux — no Docker Desktop required).

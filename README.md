@@ -126,7 +126,7 @@ purchaseflow/
 ├── frontend/           # Next.js two-column chat UI
 ├── benchmarks/         # golden datasets, suites, measured results
 ├── infrastructure/     # compose profiles, kafka, grafana, k6, k8s manifests
-├── Docs/               # phase guides and the master plan
+├── .docs/               # phase guides and the master plan
 └── README.md
 ```
 
@@ -157,31 +157,31 @@ purchaseflow/
 - [ ] **Phase 22** — Kubernetes (k3d): deployments, ingress, probes
 - [ ] **Phase 23** — Scaling drills and hardening
 
-Full step-by-step phase specifications: [`Docs/purchaseflow-plan.md`](Docs/purchaseflow-plan.md). Per-phase teaching guides live in `Docs/` and are read in order, one phase at a time:
-[Phase 0](Docs/phase-00-purchaseflow-and-readme.md) ·
-[Phase 1](Docs/phase-01-runnable-skeleton.md) ·
-[Phase 2](Docs/phase-02-multi-org-foundation.md) ·
-[Phase 3](Docs/phase-03-command-engine-read.md) ·
-[Phase 4](Docs/phase-04-command-engine-write.md) ·
-[Phase 5](Docs/phase-05-purchase-requests.md) ·
-[Phase 6](Docs/phase-06-workflow-engine-v1.md) ·
-[Phase 7](Docs/phase-07-benchmark-harness.md) ·
-[Phase 8](Docs/phase-08-ai-request-drafting.md) ·
-[Phase 9](Docs/phase-09-flow-visualization.md) ·
-[Phase 10](Docs/phase-10-branches-conditions-stock.md) ·
-[Phase 11](Docs/phase-11-workflow-editing-manual.md) ·
-[Phase 12](Docs/phase-12-ai-flow-editing.md) ·
-[Phase 13](Docs/phase-13-real-llm-fallback.md) ·
-[Phase 14](Docs/phase-14-receive-and-issue.md) ·
-[Phase 15](Docs/phase-15-real-auth.md) ·
-[Phase 16](Docs/phase-16-notifications-reminders.md) ·
-[Phase 17](Docs/phase-17-outbox-kafka.md) ·
-[Phase 18](Docs/phase-18-notification-service.md) ·
-[Phase 19](Docs/phase-19-inventory-service.md) ·
-[Phase 20](Docs/phase-20-observability.md) ·
-[Phase 21](Docs/phase-21-k6-baselines.md) ·
-[Phase 22](Docs/phase-22-kubernetes-k3d.md) ·
-[Phase 23](Docs/phase-23-scaling-hardening.md).
+Full step-by-step phase specifications: [`.docs/purchaseflow-plan.md`](.docs/purchaseflow-plan.md). Per-phase teaching guides live in `.docs/` and are read in order, one phase at a time:
+[Phase 0](.docs/phase-00-purchaseflow-and-readme.md) ·
+[Phase 1](.docs/phase-01-runnable-skeleton.md) ·
+[Phase 2](.docs/phase-02-multi-org-foundation.md) ·
+[Phase 3](.docs/phase-03-command-engine-read.md) ·
+[Phase 4](.docs/phase-04-command-engine-write.md) ·
+[Phase 5](.docs/phase-05-purchase-requests.md) ·
+[Phase 6](.docs/phase-06-workflow-engine-v1.md) ·
+[Phase 7](.docs/phase-07-benchmark-harness.md) ·
+[Phase 8](.docs/phase-08-ai-request-drafting.md) ·
+[Phase 9](.docs/phase-09-flow-visualization.md) ·
+[Phase 10](.docs/phase-10-branches-conditions-stock.md) ·
+[Phase 11](.docs/phase-11-workflow-editing-manual.md) ·
+[Phase 12](.docs/phase-12-ai-flow-editing.md) ·
+[Phase 13](.docs/phase-13-real-llm-fallback.md) ·
+[Phase 14](.docs/phase-14-receive-and-issue.md) ·
+[Phase 15](.docs/phase-15-real-auth.md) ·
+[Phase 16](.docs/phase-16-notifications-reminders.md) ·
+[Phase 17](.docs/phase-17-outbox-kafka.md) ·
+[Phase 18](.docs/phase-18-notification-service.md) ·
+[Phase 19](.docs/phase-19-inventory-service.md) ·
+[Phase 20](.docs/phase-20-observability.md) ·
+[Phase 21](.docs/phase-21-k6-baselines.md) ·
+[Phase 22](.docs/phase-22-kubernetes-k3d.md) ·
+[Phase 23](.docs/phase-23-scaling-hardening.md).
 
 ## Quick start
 

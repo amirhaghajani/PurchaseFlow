@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Writes happen only as confirmed commands — rule parse → entity resolution → tiered RBAC → confirmation card → existing application use-case → audit entry — never as silent button-to-API calls.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 4 and §2. Requires Phase 3 done.
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 4 and §2. Requires Phase 3 done.
 >
 > **Knowledge companion:** background concepts for this phase — confirmation-card lifecycle, write-intent pipeline, scoped RBAC (`unit_manager`, own unit only), person linking by exact email, audit entries, cancel semantics and double-submit/idempotency, routing-test fixtures — are taught in [`phase-04-command-engine-write-knowledge.md`](phase-04-command-engine-write-knowledge.md). Read it before building confirmation cards.
 

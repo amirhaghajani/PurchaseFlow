@@ -86,7 +86,7 @@ DDD is an approach for complex business systems — exactly what PurchaseFlow is
 ```text
 purchaseflow/
 ├── README.md                  # the contract (Phase 0)
-├── Docs/                      # plan + one guide per phase (+ this knowledge file)
+├── .docs/                      # plan + one guide per phase (+ this knowledge file)
 ├── .env.example               # committed placeholders ONLY (real .env is gitignored)
 ├── backend/                   # Python + FastAPI (modular monolith)
 │   ├── Dockerfile             # how to build the backend image (§6)

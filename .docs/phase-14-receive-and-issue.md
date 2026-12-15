@@ -2,7 +2,7 @@
 
 > **Goal in one sentence:** Purchased goods are marked received (stock up), issued against the request (stock down, never below zero), and every movement is ledgered — a request is fulfilled only after issue.
 >
-> **Status:** planned, not started. Source: [`Docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 14. Requires Phases 10 and 13 done (buy path must exist end-to-end).
+> **Status:** planned, not started. Source: [`.docs/purchaseflow-plan.md`](purchaseflow-plan.md) §4 Phase 14. Requires Phases 10 and 13 done (buy path must exist end-to-end).
 >
 > **Knowledge companion:** background concepts for this phase — inventory as an append-only movements ledger, receive/issue transactions, the `stock ≥ 0` underflow invariant, movement audit fields, fulfilled-only-after-issue, idempotency awareness — are taught in [`phase-14-receive-and-issue-knowledge.md`](phase-14-receive-and-issue-knowledge.md). Read it before building the Mark received command.
 
