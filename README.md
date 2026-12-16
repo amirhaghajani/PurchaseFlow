@@ -281,7 +281,7 @@ PurchaseFlow is developed through small, independently testable phases.
 
 Each phase includes implementation tasks, acceptance criteria, automated tests, a demonstrable UI or operational result, and explicit learning objectives.
 
-See [Development Roadmap](.docs/development-roadmap.md) for the complete implementation plan and milestone details.
+See [Development Roadmap](_docs/development-roadmap.md) for the complete implementation plan and milestone details.
 
 ---
 
